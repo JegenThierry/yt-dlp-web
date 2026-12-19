@@ -1,6 +1,4 @@
-# syntax=docker/dockerfile:1
-
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 ARG PNPM_VERSION=12.14.0
 RUN npm install -g pnpm@${PNPM_VERSION}
 WORKDIR /app
