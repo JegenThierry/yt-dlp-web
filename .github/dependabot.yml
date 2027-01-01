@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/yt-dlp-ui"
+    target-branch: "develop"
+    schedule:
+      interval: "daily"
+    assignees:
+      - "JegenThierry"
+    commit-message:
+      prefix: "chore"
+    groups:
+      ui-minor-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "gomod"
+    directory: "/yt-dlp-api"
+    target-branch: "develop"
+    schedule:
+      interval: "daily"
+    assignees:
+      - "JegenThierry"
+    commit-message:
+      prefix: "chore"
+    groups:
+      ui-minor-patch:
+        update-types: ["minor", "patch"]
